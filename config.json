@@ -1,0 +1,68 @@
+{
+  "general": {
+    "hotkey_launcher": "ctrl+alt+c",
+    "hotkey_capture": "ctrl+alt+a",
+    "hotkey_storage": "ctrl+alt+q",
+    "show_notifications": false,
+    "launcher_auto_run": true,
+    "restore_clipboard": true,
+    "paste_restore_delay_ms": 400,
+    "open_storage_on_capture": false,
+    "storage_max_items": 300
+  },
+  "commands": [
+    {
+      "id": "cd84070fbfee",
+      "code": "RA13",
+      "name": "範例：貼上一段文字",
+      "type": "paste_text",
+      "text": "這是 RA13 的範例文字，今天是 {date}。\n請到「設定」修改。",
+      "mode": "paste",
+      "delay_ms": 10
+    },
+    {
+      "id": "f7a63bd1b5d9",
+      "code": "F1",
+      "name": "下載資料夾",
+      "type": "open_folder",
+      "path": "%USERPROFILE%\\Downloads"
+    },
+    {
+      "id": "d09feb836a8b",
+      "code": "G",
+      "name": "用 Google 搜尋反白文字",
+      "type": "selection_to_url",
+      "url": "https://www.google.com/search?q={selection}"
+    },
+    {
+      "id": "da1b1f309972",
+      "code": "L1",
+      "name": "範例：輸入帳密",
+      "type": "login",
+      "username": "my_account",
+      "between": "tab",
+      "submit": true,
+      "delay_ms": 30,
+      "start_delay_ms": 150,
+      "mode": "unicode"
+    }
+  ],
+  "capture_rules": [
+    {
+      "name": "料號",
+      "pattern": "\\b(?P<code>[A-Za-z0-9]{6,12})\\.(?P<ext>[A-Za-z0-9]{2})\\b",
+      "targets": [
+        {
+          "name": "搜尋",
+          "type": "url",
+          "template": "https://www.google.com/search?q={code}.{ext}"
+        },
+        {
+          "name": "資料夾",
+          "type": "folder",
+          "template": "%USERPROFILE%\\Documents\\{code}"
+        }
+      ]
+    }
+  ]
+}

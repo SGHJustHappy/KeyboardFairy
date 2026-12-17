@@ -1,5 +1,22 @@
 # KeyboardFairy
 
+Version: **1.0.0 (v1)**.
+
+## 單檔 Python Bundle
+
+`_BundlePy/KeyboardFairy_v1_bundle.py` 包含完整程式與範例設定，不包含虛擬環境、執行紀錄或個人儲存區。
+這是原始碼還原包，套件需另外安裝；還原後雙擊 `run.bat` 即可建立環境並啟動。
+
+```powershell
+python _BundlePy/KeyboardFairy_v1_bundle.py C:/KeyboardFairy_v1
+```
+
+重新產生 bundle：
+
+```powershell
+python _BundlePy/pack_project.py
+```
+
 背景常駐的快捷鍵小工具（Windows），**不需要系統管理員權限**。
 
 ## 啟動
